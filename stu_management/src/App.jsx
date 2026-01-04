@@ -6,6 +6,7 @@ import "./App.css";
 import Home from "./components/Home";
 import About from "./components/About";
 import { Navigate } from "react-router";
+import AddOrEdit from "./components/AddOrEdit";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -22,6 +23,8 @@ function App() {
         <Route path="/" element={<Navigate to="/home" />} />
         <Route path="/home" element={<Home />} />
         <Route path="/about" element={<About />} />
+        <Route path="/edit/:id" element={<AddOrEdit />} />
+        <Route path="/add" element={<AddOrEdit />} />
       </Routes>
     </>
   );

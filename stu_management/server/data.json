@@ -1,0 +1,28 @@
+{
+  "stuList": [
+    {
+      "id": "dc3b",
+      "name": "songxy",
+      "age": "2",
+      "phone": "199999**006",
+      "education": "dazhuan",
+      "introduction": "11"
+    },
+    {
+      "id": "d052",
+      "name": "songxy",
+      "age": "2",
+      "phone": "199*****006",
+      "education": "dazhuan",
+      "introduction": ""
+    },
+    {
+      "id": "fc07",
+      "name": "songxy221",
+      "age": "2",
+      "phone": "199*****006",
+      "education": "dazhuan",
+      "introduction": ""
+    }
+  ]
+}
