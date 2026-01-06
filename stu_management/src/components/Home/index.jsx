@@ -1,16 +1,22 @@
-import { useEffect, useState } from "react";
-import { getStuList, delStu } from "../../request";
+import { useEffect } from "react";
+import { getStuList, delStu as delStuApi } from "../../request";
 import { useNavigate } from "react-router";
+import { useSelector, useDispatch } from "react-redux";
+// import { setStuList } from "../../store";
+import { delStu,setStuList } from "../../store/stuListSlice";
 
 const Home = () => {
-  const [stuList, setStuList] = useState([]);
+  const stuList = useSelector((state) => state.student.stuList);
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   useEffect(() => {
-    getStuList().then((res) => {
-      console.log(res);
-      setStuList(res.data);
-    });
-  }, []);
+    if (stuList.length === 0) {
+      getStuList().then((res) => {
+        console.log(res);
+        dispatch(setStuList(res.data));
+      });
+    }
+  }, [dispatch, stuList.length]);
 
   return (
     <>
@@ -52,7 +58,7 @@ const Home = () => {
                     href="#"
                     className="font-medium text-blue-600 hover:underline"
                     onClick={(e) => {
-                      e.preventDefault(); 
+                      e.preventDefault();
                       navigate(`/edit/${stu.id}`);
                     }}
                   >
@@ -64,10 +70,8 @@ const Home = () => {
                     onClick={(e) => {
                       e.preventDefault();
                       if (window.confirm("确定要删除该学生吗？")) {
-                        delStu(stu.id).then(() => {
-                          getStuList().then((res) => {
-                            setStuList(res.data);
-                          });
+                        delStuApi(stu.id).then(() => {
+                          dispatch(delStu(stu.id));
                         });
                       }
                     }}

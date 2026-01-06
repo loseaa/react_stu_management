@@ -1,10 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { addStu } from "../../request";
+import { addStu as addStuApi, getStuList } from "../../request";
 import { useNavigate, useParams } from "react-router";
-import { getStuDetail, updateStu } from "../../request";
+import { updateStu as updateStuApi } from "../../request";
+import { useSelector, useDispatch } from "react-redux";
+import { addStu, updateStu, setStuList } from "../../store/stuListSlice";
 
 const Index = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { id } = useParams();
+  const stuList = useSelector((state) => state.student.stuList);
+
   const [formData, setFormData] = useState({
     name: "",
     age: "",
@@ -12,20 +18,24 @@ const Index = () => {
     education: "",
     introduction: "",
   });
-  const {id} = useParams();
+
   useEffect(() => {
-    if(id){
-      getStuDetail(id).then((res) => {
-        setFormData(res.data);
+    if (id && stuList.length > 0) {
+      const stu = stuList.find((s) => s.id === id);
+      if (stu) {
+        setFormData(stu);
+      }
+    } else if (id && stuList.length === 0) {
+      getStuList().then((res) => {
+        dispatch(setStuList(res.data));
       });
     }
-  }, [id]);
+  }, [id, stuList, dispatch]);
 
-  
   return (
     <>
       <div className="ml-[20px] mt-[10px] text-[30px] font-bold text-[#333]">
-        <h2>{id? '编辑用户' : '添加用户'}</h2>
+        <h2>{id ? "编辑用户" : "添加用户"}</h2>
       </div>
       <div className="w-full max-w-xs mx-auto mt-10">
         <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
@@ -123,16 +133,17 @@ const Index = () => {
               className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
               type="button"
               onClick={() => {
-                if(id){
-                  updateStu(id, formData).then((res) => {
+                if (id) {
+                  updateStuApi(id, formData).then(() => {
+                    dispatch(updateStu(formData));
                     navigate("/home");
                   });
-                }else{
-                addStu(formData).then((res) => {
-                  navigate("/home");
-                });
+                } else {
+                  addStuApi(formData).then((res) => {
+                    dispatch(addStu(res.data));
+                    navigate("/home");
+                  });
                 }
-
               }}
             >
               提交
